@@ -15,14 +15,13 @@ echo "======================================"
 echo "Compiling CUDA benchmark..."
 echo "======================================"
 
-nvcc -std=c++17 -O3 -lineinfo \
+nvcc -std=c++17 -O3 -lineinfo -arch=sm_86 \
     -ccbin /usr/bin/g++-10 \
     benchmarks/benchmark.cu \
     src/naive.cu \
     src/tiled_matmul.cu \
     src/regtile_matmul.cu \
-    src/warp_optimized_matmul.cu \
-    src/warp_optimized_async_matmul.cu \
+    src/wmma.cu \
     -o benchmarks/benchmark
 
 echo "Compilation successful!"
@@ -41,6 +40,9 @@ case "$PROFILE_MODE" in
             --section SchedulerStats
             --section WarpStateStats
             --section InstructionStats
+            --section MemoryWorkloadAnalysis_Tables \
+            --section SourceCounters \
+            --section WarpStateStats \
         )
         ;;
     *)
