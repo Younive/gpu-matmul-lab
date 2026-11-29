@@ -1,5 +1,5 @@
 #pragma once
-
+#include <cuda_fp16.h>
 #include <cuda_runtime.h>
 
 // Naive matrix multiplication
@@ -30,8 +30,6 @@ extern __global__ void regtile_matmul(
     int COLS_PER_THREAD
 );
 
-extern __global__ void warp_optimized_matmul(const float* A, const float* B, float* C, int M, int N, int K);
-
 // Host function declarations for launching the kernels
 void tiled_matmul_launcher(
     const float* A,
@@ -52,12 +50,16 @@ void regtile_matmul_launcher(
     int COLS_PER_THREAD
 );
 
-void warp_optimized_matmul_launcher(
-    const float* A,
-    const float* B,
+void wmma_launcher(
+    const half* A,
+    const half* B,
     float* C,
-    int M, int N, int K,
-    int WARP_SIZE, 
-    int ROWS_PER_WARP,
-    int WARPS_PER_BLOCK
+    int M,
+    int N,
+    int K,
+    int lda,
+    int ldb,
+    int ldc,
+    int TILE,
+    int WARP_SIZE
 );
