@@ -51,7 +51,7 @@ The project currently contains four matrix multiplication implementations.
 
 Each CUDA thread computes one output element:
 
-### $ C_{ij} = \sum_{k=0}^{K-1} A_{ik}B_{kj} $
+#### $ C_{ij} = \sum_{k=0}^{K-1} A_{ik}B_{kj} $
 
 This implementation serves as the performance baseline.
 
